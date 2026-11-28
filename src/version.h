@@ -24,6 +24,7 @@
 #define APP_INTERNAL  "fifo_clipboard"
 #define APP_FILENAME  "fifo_clipboard.exe"
 #define APP_COPYRIGHT "Copyright (c) 2026 ilantvig. MIT License."
+#define APP_ICON_ID   1
 
 /* rc.exe и windres определяют RC_INVOKED — широкие литералы им не нужны. */
 #ifndef RC_INVOKED

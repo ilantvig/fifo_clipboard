@@ -479,7 +479,7 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                 L"Alt + Shift + F — Вкл/Выкл FIFO\n"
                 L"Alt + Shift + Z — Удалить посл. скопированный элемент\n"
                 L"Alt + Shift + Q — Выход",
-                L"FIFO Clipboard v" APP_VERSION_W, MB_OK | MB_ICONINFORMATION);
+                APP_PRODUCT_W L" v" APP_VERSION_W, MB_OK | MB_ICONINFORMATION);
             break;
         case IDM_EXIT:
             DestroyWindow(hwnd);
@@ -574,6 +574,9 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     wc.lpfnWndProc = WndProc;
     wc.hInstance = hInstance;
     wc.lpszClassName = L"FifoClipboardClass";
+    /* Иконка из ресурса: нужна окну-владельцу MessageBox (заголовок, alt-tab).
+       LoadIcon возвращает общий кэшированный дескриптор — DestroyIcon не нужен. */
+    wc.hIcon = LoadIconW(hInstance, MAKEINTRESOURCEW(APP_ICON_ID));
     if (!RegisterClassW(&wc)) { CloseHandle(g_app.mutex); return 1; }
 
     /* Скрытое ОБЫЧНОЕ окно (не message-only): может быть foreground и получает broadcast. */

@@ -103,6 +103,11 @@ if not exist build mkdir build
 `src\version.rc` (`rc.exe` для MSVC, `windres` для clang/gcc). Скрипт делает это
 автоматически; посмотреть результат можно в свойствах файла → «Подробно».
 
+Иконка приложения берётся из `assets\app_64x64.ico` и вшивается в exe ресурсом
+(`1 ICON` в `src\version.rc`) — она видна в Проводнике и в alt-tab. Иконка трея
+рисуется отдельно в рантайме: она показывает счётчик очереди и от файла иконки
+не зависит.
+
 ### Вручную
 
 clang / llvm-mingw:
@@ -118,8 +123,10 @@ clang -std=c11 -Wall -Wextra -O2 -D_WIN32_WINNT=0x0A00 -DNTDDI_VERSION=0x0A00000
 gcc (MinGW):
 
 ```bat
+if not exist build mkdir build
+windres -c 65001 -I src -O coff -o build\version_rc.o src\version.rc
 gcc -std=c11 -Wall -Wextra -O2 -D_WIN32_WINNT=0x0A00 -DNTDDI_VERSION=0x0A000004 ^
-  -Isrc src\main.c src\fifo_queue.c src\app_logic.c src\settings.c src\clipboard.c ^
+  -Isrc src\main.c src\fifo_queue.c src\app_logic.c src\settings.c src\clipboard.c build\version_rc.o ^
   -o build\fifo_clipboard.exe -mwindows -luser32 -lgdi32 -lshell32 -ladvapi32
 ```
 

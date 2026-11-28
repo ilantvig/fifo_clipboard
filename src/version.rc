@@ -10,7 +10,7 @@
 #define RC_FILETYPE      0x1L       /* VFT_APP */
 #define RC_FILESUBTYPE   0x0L       /* VFT2_UNKNOWN */
 
-1 ICON "..\\assets\\app_64x64.ico"
+APP_ICON_ID ICON "..\\assets\\app.ico"
 1 VERSIONINFO
 FILEVERSION    APP_VERSION_NUM
 PRODUCTVERSION APP_VERSION_NUM

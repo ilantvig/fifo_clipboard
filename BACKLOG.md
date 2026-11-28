@@ -18,9 +18,9 @@
 
 ## P2 — Удобство и интерфейс
 
-- [ ] Информация о файле через ресурсы: `src/version.rc` с `VERSIONINFO`
-      (FileVersion, ProductVersion, FileDescription, CompanyName, LegalCopyright),
-      иконка в ресурсах. Сборка: `windres` для llvm-mingw, `rc.exe` для MSVC. (1.2.0)
+- [x] Информация о файле через ресурсы: `src/version.h` + `src/version.rc`
+      (VERSIONINFO + иконка), сборка `rc.exe` / `windres`. Выпущено в 1.1.2.
+- [x] Мультиразмерная иконка (16/24/32/48/64/128). Выпущено в 1.1.2.
 - [ ] Поддержка языков: английский и русский. (1.3.0)
 - [ ] Кэш иконки по `(label, bg, dpi)` — до ~10 `CreateFontW` на каждое изменение буфера.
 - [ ] Инвалидация кэша уровня целостности при повторном использовании PID.
