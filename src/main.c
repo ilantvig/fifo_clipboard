@@ -18,8 +18,7 @@
 #include "app_logic.h"
 #include "settings.h"
 #include "clipboard.h"
-
-#define APP_VERSION L"1.1.1"
+#include "version.h"
 
 #define HOTKEY_TOGGLE_FIFO 1
 #define HOTKEY_EXIT        2
@@ -206,7 +205,8 @@ static void ShowContextMenu(HWND hwnd)
     POINT pt;
     GetCursorPos(&pt);
     HMENU hMenu = CreatePopupMenu();
-    AppendMenuW(hMenu, MF_STRING | MF_GRAYED, IDM_APP_NAME, L"FIFO Clipboard v" APP_VERSION);
+    AppendMenuW(hMenu, MF_STRING | MF_GRAYED, IDM_APP_NAME,
+                APP_PRODUCT_W L" v" APP_VERSION_W);
     AppendMenuW(hMenu, MF_SEPARATOR, 0, NULL);
     AppendMenuW(hMenu, MF_STRING | (!g_app.settings.fifoMode ? MF_CHECKED : 0),
                 IDM_PAUSE, L"Приостановка");
@@ -217,7 +217,6 @@ static void ShowContextMenu(HWND hwnd)
     AppendMenuW(hMenu, MF_STRING, IDM_SETTINGS, L"Параметры");
     AppendMenuW(hMenu, MF_SEPARATOR, 0, NULL);
     AppendMenuW(hMenu, MF_STRING, IDM_EXIT, L"Закрыть");
-
     SetForegroundWindow(hwnd);
     TrackPopupMenu(hMenu, TPM_BOTTOMALIGN | TPM_LEFTALIGN, pt.x, pt.y, 0, hwnd, NULL);
     PostMessageW(hwnd, WM_NULL, 0, 0);   /* корректное закрытие меню (KB Q135788) */
@@ -480,7 +479,7 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                 L"Alt + Shift + F — Вкл/Выкл FIFO\n"
                 L"Alt + Shift + Z — Удалить посл. скопированный элемент\n"
                 L"Alt + Shift + Q — Выход",
-                L"FIFO Clipboard v" APP_VERSION, MB_OK | MB_ICONINFORMATION);
+                L"FIFO Clipboard v" APP_VERSION_W, MB_OK | MB_ICONINFORMATION);
             break;
         case IDM_EXIT:
             DestroyWindow(hwnd);

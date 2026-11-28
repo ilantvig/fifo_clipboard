@@ -99,13 +99,19 @@ build.bat asan         :: тесты под ASan/UBSan + запуск
 if not exist build mkdir build
 ```
 
+Версия и метаданные exe задаются в `src\version.h` и компилируются в ресурс
+`src\version.rc` (`rc.exe` для MSVC, `windres` для clang/gcc). Скрипт делает это
+автоматически; посмотреть результат можно в свойствах файла → «Подробно».
+
 ### Вручную
 
 clang / llvm-mingw:
 
 ```bat
+if not exist build mkdir build
+windres -c 65001 -I src -O coff -o build\version_rc.o src\version.rc
 clang -std=c11 -Wall -Wextra -O2 -D_WIN32_WINNT=0x0A00 -DNTDDI_VERSION=0x0A000004 ^
-  -Isrc src\main.c src\fifo_queue.c src\app_logic.c src\settings.c src\clipboard.c ^
+  -Isrc src\main.c src\fifo_queue.c src\app_logic.c src\settings.c src\clipboard.c build\version_rc.o ^
   -o build\fifo_clipboard.exe -mwindows -luser32 -lgdi32 -lshell32 -ladvapi32
 ```
 
@@ -122,9 +128,11 @@ gcc -std=c11 -Wall -Wextra -O2 -D_WIN32_WINNT=0x0A00 -DNTDDI_VERSION=0x0A000004 
 MSVC (Developer Command Prompt):
 
 ```bat
+if not exist build mkdir build
+rc /c 65001 /I src /fo build\version.res src\version.rc
 cl /nologo /W4 /utf-8 /std:c11 /Isrc /D_WIN32_WINNT=0x0A00 /DNTDDI_VERSION=0x0A000004 ^
   /Fobuild\ /Fdbuild\ src\main.c src\fifo_queue.c src\app_logic.c src\settings.c src\clipboard.c ^
-  /link user32.lib gdi32.lib shell32.lib advapi32.lib /SUBSYSTEM:WINDOWS /OUT:build\fifo_clipboard.exe
+  /link user32.lib gdi32.lib shell32.lib advapi32.lib build\version.res /SUBSYSTEM:WINDOWS /OUT:build\fifo_clipboard.exe
 ```
 
 `/utf-8` обязателен: в исходниках есть русские строковые литералы.

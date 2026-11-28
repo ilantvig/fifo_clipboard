@@ -15,7 +15,9 @@ if "%~1"=="tests" (
     goto :run_tests
 )
 if "%~1"=="msvc" (
-    cl %CLFLAGS% /Fobuild\ /Fdbuild\ %SRC% /link user32.lib gdi32.lib shell32.lib advapi32.lib /SUBSYSTEM:WINDOWS /OUT:build\fifo_clipboard.exe
+    rc /c 65001 /I src /fo build\version.res src\version.rc
+    if errorlevel 1 exit /b 1
+    cl %CLFLAGS% /Fobuild\ /Fdbuild\ %SRC% /link user32.lib gdi32.lib shell32.lib advapi32.lib build\version.res /SUBSYSTEM:WINDOWS /OUT:build\fifo_clipboard.exe
     if errorlevel 1 exit /b 1
     exit /b 0
 )
@@ -29,7 +31,18 @@ if "%~1"=="asan" (
     if errorlevel 1 exit /b 1
     goto :run_asan
 )
-%CC% %CFLAGS% %SRC% -Isrc -o build\fifo_clipboard.exe -mwindows -luser32 -lgdi32 -lshell32 -ladvapi32
+
+if not defined WINDRES set WINDRES=windres
+where %WINDRES% >nul 2>nul
+if errorlevel 1 set WINDRES=llvm-windres
+where %WINDRES% >nul 2>nul
+if errorlevel 1 (
+    echo [ERROR] Neither windres nor llvm-windres found in PATH.
+    exit /b 1
+)
+%WINDRES% -c 65001 -I src -O coff -o build\version_rc.o src\version.rc
+if errorlevel 1 exit /b 1
+%CC% %CFLAGS% %SRC% build\version_rc.o -Isrc -o build\fifo_clipboard.exe -mwindows -luser32 -lgdi32 -lshell32 -ladvapi32
 if errorlevel 1 exit /b 1
 exit /b 0
 

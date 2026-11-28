@@ -19,6 +19,7 @@
 #include "app_logic.h"
 #include "settings.h"
 #include "clipboard.h"
+#include "version.h"
 
 static int g_checks = 0;
 static int g_failed = 0;
@@ -342,6 +343,15 @@ static void test_settings(void)
     DeleteFileW(TEST_INI);
 }
 
+static void test_version(void)
+{
+    wchar_t expect[32];
+    StringCchPrintfW(expect, 32, L"%d.%d.%d",
+                     APP_VERSION_MAJOR, APP_VERSION_MINOR, APP_VERSION_PATCH);
+    CHECK(wcscmp(expect, APP_VERSION_W) == 0);
+    CHECK(wcslen(APP_PRODUCT_W) > 0);
+}
+
 /* ================= Интеграция (опционально) ================= */
 #ifdef INTEGRATION_TESTS
 static void test_clipboard_roundtrip(void)
@@ -384,6 +394,7 @@ int main(void)
     test_build_inputs_caps();
 
     test_settings();
+    test_version();
 
 #ifdef INTEGRATION_TESTS
     test_clipboard_roundtrip();

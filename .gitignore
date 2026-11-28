@@ -65,3 +65,5 @@ fq_test_settings.ini
 *.user
 compile_commands.json
 .cache/
+*.res
+*.aps
