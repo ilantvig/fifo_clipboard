@@ -19,6 +19,8 @@
 #include "settings.h"
 #include "clipboard.h"
 
+#define APP_VERSION L"1.1.1"
+
 #define HOTKEY_TOGGLE_FIFO 1
 #define HOTKEY_EXIT        2
 #define HOTKEY_REMOVE_LAST 3
@@ -204,7 +206,7 @@ static void ShowContextMenu(HWND hwnd)
     POINT pt;
     GetCursorPos(&pt);
     HMENU hMenu = CreatePopupMenu();
-    AppendMenuW(hMenu, MF_STRING | MF_GRAYED, IDM_APP_NAME, L"FIFO Clipboard");
+    AppendMenuW(hMenu, MF_STRING | MF_GRAYED, IDM_APP_NAME, L"FIFO Clipboard v" APP_VERSION);
     AppendMenuW(hMenu, MF_SEPARATOR, 0, NULL);
     AppendMenuW(hMenu, MF_STRING | (!g_app.settings.fifoMode ? MF_CHECKED : 0),
                 IDM_PAUSE, L"Приостановка");
@@ -478,7 +480,7 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                 L"Alt + Shift + F — Вкл/Выкл FIFO\n"
                 L"Alt + Shift + Z — Удалить посл. скопированный элемент\n"
                 L"Alt + Shift + Q — Выход",
-                L"Параметры", MB_OK | MB_ICONINFORMATION);
+                L"FIFO Clipboard v" APP_VERSION, MB_OK | MB_ICONINFORMATION);
             break;
         case IDM_EXIT:
             DestroyWindow(hwnd);
